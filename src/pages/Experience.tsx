@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { Container } from '../components/Container'
+import { DepthText } from '../components/DepthText'
 import { SectionHeading } from '../components/SectionHeading'
 import { EXPERIENCE } from '../content'
 import { IMAGES } from '../lib/images'
@@ -40,8 +41,27 @@ export function Experience() {
 function ExperienceSection({ id, title, items }: { id: string; title: string; items: typeof EXPERIENCE.projects }) {
   return (
     <section aria-labelledby={`${id}-title`}>
-      <h2 id={`${id}-title`} className="font-display text-[32px] leading-tight font-extrabold text-yellow sm:text-[40px]">
-        {title}
+      <h2 id={`${id}-title`} className="font-display leading-tight font-extrabold text-yellow">
+        <DepthText
+          text={title}
+          layers={14}
+          depth={1}
+          faceColor="var(--color-yellow)"
+          depthColor="#7c3aed"
+          hoverPush={0.5}
+          tilt={5.5}
+          pointerTracking
+          autoOrbit
+          orbitSpeed={0.35}
+          fontSize="clamp(1.95rem, 3.2vw, 2.5rem)"
+          fontWeight={800}
+          lineHeight={1.05}
+          letterSpacing="-0.012em"
+          wrap
+          shadow
+          intro
+          className="max-w-full"
+        />
       </h2>
       <ul className="mt-8 grid gap-8">
         {items.map((item) => (

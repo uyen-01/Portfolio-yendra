@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router'
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
+import { DepthText } from '../components/DepthText'
 import { EmptyState } from '../components/EmptyState'
 import { ALL_LESSONS, LESSON, MODULES } from '../content'
 import { cx } from '../lib/cx'
@@ -35,8 +36,27 @@ export function LessonPage() {
       <div className="mt-6 grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px] xl:gap-16">
         <article aria-labelledby="skill-title">
           <Badge tone="line" className="text-paper">{skill.moduleTitle}</Badge>
-          <h1 id="skill-title" className="mt-4 font-display text-[40px] leading-[1.04] font-extrabold text-balance text-yellow sm:text-[52px]">
-            {skill.title}
+          <h1 id="skill-title" className="mt-4 font-display leading-[1.04] font-extrabold text-balance text-yellow">
+            <DepthText
+              text={skill.title}
+              layers={16}
+              depth={1.05}
+              faceColor="var(--color-yellow)"
+              depthColor="#7c3aed"
+              hoverPush={0.5}
+              tilt={6}
+              pointerTracking
+              autoOrbit
+              orbitSpeed={0.35}
+              fontSize="clamp(2.3rem, 4.2vw, 3.25rem)"
+              fontWeight={800}
+              lineHeight={1.04}
+              letterSpacing="-0.012em"
+              wrap
+              shadow
+              intro
+              className="max-w-full"
+            />
           </h1>
           <p className="mt-3 font-hand text-[24px] leading-snug text-cyan">{skill.summary}</p>
 
@@ -50,8 +70,27 @@ export function LessonPage() {
           </section>
 
           <section aria-labelledby="application-title" className="mt-10 rounded-[var(--radius-card)] border-2 border-yellow bg-night-2 p-6 sm:p-8">
-            <h2 id="application-title" className="font-display text-[24px] font-extrabold text-yellow">
-              {LESSON.takeawaysTitle}
+            <h2 id="application-title" className="font-display font-extrabold text-yellow">
+              <DepthText
+                text={LESSON.takeawaysTitle}
+                layers={12}
+                depth={0.95}
+                faceColor="var(--color-yellow)"
+                depthColor="#7c3aed"
+                hoverPush={0.45}
+                tilt={5}
+                pointerTracking
+                autoOrbit
+                orbitSpeed={0.35}
+                fontSize="clamp(1.45rem, 2.5vw, 1.7rem)"
+                fontWeight={800}
+                lineHeight={1.08}
+                letterSpacing="-0.012em"
+                wrap
+                shadow
+                intro
+                className="max-w-full"
+              />
             </h2>
             <ul className="mt-4 flex flex-col gap-3">
               {skill.takeaways.map((item) => (

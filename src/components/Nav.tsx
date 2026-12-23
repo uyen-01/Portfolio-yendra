@@ -1,112 +1,134 @@
-import { Menu, X } from 'lucide-react'
-import { AnimatePresence, motion } from 'motion/react'
-import { useEffect, useRef, useState } from 'react'
-import { NavLink, useLocation } from 'react-router'
+import { Briefcase, Code2, Copy, ExternalLink, FolderKanban, Home, Mail, User } from 'lucide-react'
+import { useMemo, type CSSProperties, type ReactNode } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 
-import { MENU, NAV } from '../content'
-import { cx } from '../lib/cx'
-import { useFocusTrap } from '../lib/useFocusTrap'
+import { MENU, NAV, type NavKey } from '../content'
+import { Dock, type DockItemData } from './Dock'
 import { Logo } from './Logo'
-import { NavIcon } from './NavIcon'
-import { Squiggle } from './Scribble'
+import { useToast } from './Toast'
 
-const isActive = (to: string, pathname: string, key: string) => {
+const isActive = (to: string, pathname: string, key: NavKey | 'home') => {
+  if (key === 'home') return pathname === '/'
   if (key === 'lessons') return pathname === to || pathname.startsWith(to + '/')
   if (key === 'course') return pathname === '/course'
   return pathname === to || pathname.startsWith(to + '/')
 }
 
-export function Nav() {
-  const [open, setOpen] = useState(false)
-  const { pathname } = useLocation()
-  useEffect(() => setOpen(false), [pathname])
-  return (
-    <header className="relative z-40">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-4 pt-6 sm:px-8 lg:px-12 xl:px-[120px] xl:pt-11">
-        <Logo />
-        <nav aria-label={MENU.label} className="hidden lg:block">
-          <ul className="flex items-end gap-4 xl:gap-9">
-            {NAV.map((item) => {
-              const active = isActive(item.to, pathname, item.key)
-              return (
-                <li key={item.key}>
-                  <NavLink
-                    to={item.to}
-                    aria-current={active ? 'page' : undefined}
-                    className="group relative flex flex-col items-center gap-2 rounded-[12px] px-1.5 pt-1 pb-2 text-yellow"
-                  >
-                    <span className="flex h-[38px] items-end transition-transform duration-200 ease-[var(--ease-spring)] group-hover:-translate-y-1 group-hover:-rotate-3">
-                      <NavIcon name={item.key} />
-                    </span>
-                    <span className="font-mono text-[13px] font-bold whitespace-nowrap italic xl:text-[15px]">{item.label}</span>
-                    <Squiggle className={cx('absolute inset-x-1 -bottom-1 h-2 text-paper transition-opacity', active ? 'opacity-100' : 'opacity-0 group-hover:opacity-60')} />
-                  </NavLink>
-                </li>
-              )
-            })}
-          </ul>
-        </nav>
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          aria-label={MENU.open}
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          className="inline-flex size-12 items-center justify-center rounded-[14px] border-2 border-yellow text-yellow lg:hidden"
-        >
-          <Menu className="size-6" aria-hidden />
-        </button>
-      </div>
-      <AnimatePresence>{open && <Drawer onClose={() => setOpen(false)} pathname={pathname} />}</AnimatePresence>
-    </header>
-  )
+const ICONS: Record<NavKey | 'home', ReactNode> = {
+  home: <Home className="size-[1em]" strokeWidth={2} aria-hidden />,
+  course: <Code2 className="size-[1em]" strokeWidth={2} aria-hidden />,
+  lessons: <Briefcase className="size-[1em]" strokeWidth={2} aria-hidden />,
+  articles: <FolderKanban className="size-[1em]" strokeWidth={2} aria-hidden />,
+  about: <User className="size-[1em]" strokeWidth={2} aria-hidden />,
+  newsletter: <Mail className="size-[1em]" strokeWidth={2} aria-hidden />,
 }
 
-function Drawer({ onClose, pathname }: { onClose: () => void; pathname: string }) {
-  const ref = useRef<HTMLDivElement>(null)
-  useFocusTrap(ref, true, onClose)
+const DOCK_STYLE = {
+  '--dock-panel': 'rgba(6, 56, 75, 0.72)',
+  '--dock-panel-edge': 'rgba(34, 236, 234, 0.22)',
+  '--dock-panel-highlight': 'rgba(244, 251, 251, 0.14)',
+  '--dock-panel-shadow': '0 22px 44px -18px rgba(2, 29, 40, 0.85), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
+  '--dock-tile': 'linear-gradient(180deg, rgba(16, 86, 112, 0.92) 0%, rgba(4, 43, 58, 0.96) 100%)',
+  '--dock-tile-edge': 'rgba(244, 251, 251, 0.14)',
+  '--dock-tile-highlight': 'rgba(247, 239, 110, 0.18)',
+  '--dock-tile-shadow': '0 4px 10px -4px rgba(2, 29, 40, 0.8)',
+  '--dock-ink': 'var(--color-yellow)',
+  '--dock-label': '#021d28',
+  '--dock-label-ink': '#f7ef6e',
+  '--dock-dot': 'var(--color-cyan)',
+  '--dock-separator': 'rgba(244, 251, 251, 0.18)',
+  '--dock-menu': 'rgba(4, 43, 58, 0.92)',
+  '--dock-menu-edge': 'rgba(34, 236, 234, 0.25)',
+  '--dock-menu-ink': '#f4fbfb',
+  '--dock-menu-muted': 'rgba(166, 201, 210, 0.55)',
+  '--dock-menu-separator': 'rgba(244, 251, 251, 0.12)',
+  '--dock-menu-shadow': '0 18px 40px -12px rgba(2, 29, 40, 0.85), 0 3px 10px rgba(0, 0, 0, 0.45)',
+} as CSSProperties
+
+export function Nav() {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const toast = useToast()
+
+  const items = useMemo<DockItemData[]>(() => {
+    const copyLink = (label: string, to: string) => {
+      const url = `${window.location.origin}${window.location.pathname}#${to}`
+      navigator.clipboard
+        ?.writeText(url)
+        .then(() => toast(`Tautan "${label}" disalin`))
+        .catch(() => toast('Gagal menyalin tautan'))
+    }
+
+    const createItem = (key: NavKey | 'home', label: string, to: string): DockItemData => ({
+      icon: ICONS[key],
+      label,
+      active: isActive(to, pathname, key),
+      onClick: () => navigate(to),
+      menu: [
+        {
+          label: `Buka ${label}`,
+          icon: <ExternalLink className="size-3.5" aria-hidden />,
+          onClick: () => navigate(to),
+        },
+        { separator: true },
+        {
+          label: 'Salin tautan',
+          icon: <Copy className="size-3.5" aria-hidden />,
+          onClick: () => copyLink(label, to),
+        },
+      ],
+    })
+
+    return [
+      createItem('home', 'Beranda', '/'),
+      { separator: true },
+      ...NAV.map((item) => createItem(item.key, item.label, item.to)),
+    ]
+  }, [navigate, pathname, toast])
+
   return (
-    <div className="fixed inset-0 z-[70] lg:hidden">
-      <motion.div className="absolute inset-0 bg-night-deep/70" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} aria-hidden />
-      <motion.div
-        ref={ref}
-        id="mobile-menu"
-        role="dialog"
-        aria-modal="true"
-        aria-label={MENU.label}
-        tabIndex={-1}
-        initial={{ x: '100%' }}
-        animate={{ x: 0 }}
-        exit={{ x: '100%' }}
-        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-        className="absolute inset-y-0 right-0 flex w-[min(100%,420px)] flex-col overflow-y-auto bg-night px-6 pt-6 pb-10 shadow-lift focus:outline-none"
-      >
-        <div className="flex items-center justify-between">
-          <Logo />
-          <button type="button" onClick={onClose} aria-label={MENU.close} className="inline-flex size-12 items-center justify-center rounded-[14px] border-2 border-yellow text-yellow">
-            <X className="size-6" aria-hidden />
-          </button>
-        </div>
-        <ul className="mt-10 flex flex-col gap-2">
-          {NAV.map((item, i) => {
-            const active = isActive(item.to, pathname, item.key)
-            return (
-              <motion.li key={item.key} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.06 * i + 0.1 }}>
-                <NavLink
-                  to={item.to}
-                  aria-current={active ? 'page' : undefined}
-                  className={cx('flex min-h-16 items-center gap-4 rounded-[18px] px-4 py-3 text-yellow', active ? 'bg-night-2' : 'hover:bg-night-2')}
-                >
-                  <span className="flex w-14 justify-center">
-                    <NavIcon name={item.key} />
-                  </span>
-                  <span className="font-mono text-[18px] font-bold italic">{item.label}</span>
-                </NavLink>
-              </motion.li>
-            )
-          })}
-        </ul>
-      </motion.div>
-    </div>
+    <header className="relative z-40">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-center px-4 pt-6 sm:px-8 lg:justify-between lg:px-12 xl:px-[120px] xl:pt-9">
+        <Logo />
+      </div>
+
+      {/* Desktop: floating top Dock */}
+      <nav aria-label={MENU.label} className="hidden lg:block">
+        <Dock
+          items={items}
+          position="top"
+          theme="dark"
+          fixed
+          ariaLabel={MENU.label}
+          baseItemSize={46}
+          magnification={64}
+          distance={160}
+          panelHeight={64}
+          gap={8}
+          roundness={0.5}
+          accentColor="#7c3aed"
+          style={DOCK_STYLE}
+        />
+      </nav>
+
+      {/* Mobile: floating bottom Dock */}
+      <nav aria-label={MENU.label} className="lg:hidden">
+        <Dock
+          items={items}
+          position="bottom"
+          theme="dark"
+          fixed
+          ariaLabel={MENU.label}
+          baseItemSize={44}
+          magnification={56}
+          distance={140}
+          panelHeight={60}
+          gap={6}
+          roundness={0.5}
+          accentColor="#7c3aed"
+          style={DOCK_STYLE}
+        />
+      </nav>
+    </header>
   )
 }

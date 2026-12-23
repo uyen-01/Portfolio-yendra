@@ -2,9 +2,10 @@ import { Annotation } from '../components/Annotation'
 import { Button } from '../components/Button'
 import { Card } from '../components/Card'
 import { Container } from '../components/Container'
+import { DepthText } from '../components/DepthText'
+import { Lanyard } from '../components/Lanyard'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { TornPortrait } from '../components/TornPortrait'
 import { ABOUT, HERO, SITE, SOCIAL_LINKS } from '../content'
 import { IMAGES } from '../lib/images'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -15,9 +16,27 @@ export function About() {
     <>
       <section aria-labelledby="about-title" className="pt-14 lg:pt-20">
         <Container className="grid items-center gap-16 lg:grid-cols-[0.8fr_1.2fr]">
-          <div className="relative mx-auto w-[280px] sm:w-[360px] lg:w-full lg:max-w-[400px]">
-            <TornPortrait alt={`${SITE.teacher}, tersenyum dalam foto potret`} />
-            <Annotation className="absolute -bottom-12 left-[30%] rotate-[-4deg]" arrow="before" arrowClass="-mt-10 rotate-[30deg]">
+          <div className="relative mx-auto -mt-14 h-[440px] w-full max-w-[380px] self-start sm:h-[500px] sm:max-w-[420px] lg:mx-0 lg:-mt-20 lg:h-[560px] lg:max-w-none">
+            <Lanyard
+              frontImage={IMAGES.portrait}
+              backImage={IMAGES.portrait}
+              imageFit="cover"
+              cardColor="#f7ef6e"
+              orientation="portrait"
+              finish="glossy"
+              cornerRadius={0.32}
+              size={0.56}
+              anchor="center"
+              strapLength={0.42}
+              strapColor="#0b4a61"
+              strapWidth={0.65}
+              metal="silver"
+              breeze={0.45}
+              interactive
+              intro
+              ariaLabel={`${SITE.teacher}, tersenyum dalam foto potret`}
+            />
+            <Annotation className="pointer-events-none absolute -bottom-4 left-[28%] rotate-[-4deg]" arrow="before" arrowClass="-mt-10 rotate-[30deg]">
               {HERO.notes.shirt}
             </Annotation>
           </div>
@@ -78,8 +97,27 @@ export function About() {
         <Container>
           <div className="relative overflow-hidden rounded-[var(--radius-panel)] border-2 border-yellow bg-night-2 p-8 sm:p-12">
             <img src={IMAGES.palms} alt="" width={700} height={1300} loading="lazy" className="pointer-events-none absolute -right-10 -bottom-24 hidden h-[420px] w-auto animate-sway md:block" />
-            <h2 id="hello" className="font-display text-[40px] font-extrabold text-yellow sm:text-[52px]">
-              {ABOUT.cta}
+            <h2 id="hello" className="font-display text-yellow">
+              <DepthText
+                text={ABOUT.cta}
+                layers={16}
+                depth={1.05}
+                faceColor="var(--color-yellow)"
+                depthColor="#7c3aed"
+                hoverPush={0.5}
+                tilt={6}
+                pointerTracking
+                autoOrbit
+                orbitSpeed={0.35}
+                fontSize="clamp(2.3rem, 4vw, 3.2rem)"
+                fontWeight={800}
+                lineHeight={1.04}
+                letterSpacing="-0.012em"
+                wrap
+                shadow
+                intro
+                className="max-w-full"
+              />
             </h2>
             <p className="mt-3 max-w-[520px] font-hand text-[23px] leading-snug text-cyan">{ABOUT.ctaBody}</p>
             <div className="mt-8 flex flex-wrap gap-4">

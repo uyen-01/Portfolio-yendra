@@ -8,6 +8,7 @@ import { ArticleCard, formatDate } from '../components/ArticleCard'
 import { Badge } from '../components/Badge'
 import { Button } from '../components/Button'
 import { Container } from '../components/Container'
+import { DepthText } from '../components/DepthText'
 import { EmptyState } from '../components/EmptyState'
 import { TornPortrait } from '../components/TornPortrait'
 import { ARTICLE_PAGE, ARTICLES, ARTICLES_PAGE, SITE, type Block } from '../content'
@@ -51,8 +52,27 @@ export function ArticlePage() {
               {formatDate(article.date)}, {ARTICLES_PAGE.readTime(article.minutes)}
             </span>
           </div>
-          <h1 id="article-title" className="mt-4 font-display text-[44px] leading-[1.02] font-extrabold text-balance text-yellow sm:text-[60px]">
-            {article.title}
+          <h1 id="article-title" className="mt-4 font-display leading-[1.02] font-extrabold text-balance text-yellow">
+            <DepthText
+              text={article.title}
+              layers={18}
+              depth={1.05}
+              faceColor="var(--color-yellow)"
+              depthColor="#7c3aed"
+              hoverPush={0.5}
+              tilt={6}
+              pointerTracking
+              autoOrbit
+              orbitSpeed={0.35}
+              fontSize="clamp(2.4rem, 4.5vw, 3.7rem)"
+              fontWeight={800}
+              lineHeight={1.04}
+              letterSpacing="-0.012em"
+              wrap
+              shadow
+              intro
+              className="max-w-full"
+            />
           </h1>
           <p className="mt-4 font-hand text-[25px] leading-snug text-cyan">{article.excerpt}</p>
           <div className="mt-6 flex items-center gap-3">
@@ -81,8 +101,27 @@ export function ArticlePage() {
       </article>
       <section aria-labelledby="related" className="pt-24">
         <Container>
-          <h2 id="related" className="font-display text-[36px] font-extrabold text-yellow sm:text-[44px]">
-            {ARTICLE_PAGE.related}
+          <h2 id="related" className="font-display font-extrabold text-yellow">
+            <DepthText
+              text={ARTICLE_PAGE.related}
+              layers={14}
+              depth={1}
+              faceColor="var(--color-yellow)"
+              depthColor="#7c3aed"
+              hoverPush={0.5}
+              tilt={5.5}
+              pointerTracking
+              autoOrbit
+              orbitSpeed={0.35}
+              fontSize="clamp(2.1rem, 3.6vw, 2.75rem)"
+              fontWeight={800}
+              lineHeight={1.04}
+              letterSpacing="-0.012em"
+              wrap
+              shadow
+              intro
+              className="max-w-full"
+            />
           </h2>
           <div className="mt-10 grid gap-12 sm:grid-cols-2 lg:max-w-[900px]">
             {related.map((a, i) => (

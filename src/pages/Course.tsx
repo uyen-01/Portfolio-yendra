@@ -1,18 +1,22 @@
-import { Star } from 'lucide-react'
 import { useState } from 'react'
 
 import { AccordionItem } from '../components/Accordion'
 import { Annotation } from '../components/Annotation'
 import { Button } from '../components/Button'
-import { Card } from '../components/Card'
 import { Container } from '../components/Container'
+import { Folder, type FolderItem } from '../components/Folder'
 import { LessonRow } from '../components/LessonRow'
+import { PeekRating } from '../components/PeekRating'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
 import { ALL_LESSONS, COURSE, FAQ, HOME, MODULES, RATING_COPY, RATING_PROFILES, type RatingProfileId } from '../content'
-import { cx } from '../lib/cx'
 import { IMAGES } from '../lib/images'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
+
+const PROFILE_DOCS: Record<RatingProfileId, { description: string }> = {
+  yendra: { description: 'Web Developer · Portofolio' },
+  jefri: { description: 'Profil pilihan pengunjung' },
+}
 
 export function Course() {
   useDocumentTitle(COURSE.title)
@@ -21,7 +25,8 @@ export function Course() {
   const [ratings, setRatings] = useState<Partial<Record<RatingProfileId, number>>>({})
   const allOpen = openMods.length === MODULES.length
 
-  const rateProfile = (profileId: RatingProfileId, value: number) => setRatings((previous) => ({ ...previous, [profileId]: value }))
+  const rateProfile = (profileId: RatingProfileId, value: number) =>
+    setRatings((previous) => ({ ...previous, [profileId]: value === 0 ? undefined : value }))
 
   return (
     <>
@@ -85,38 +90,57 @@ export function Course() {
       <section aria-labelledby="profile-ratings" className="pt-28">
         <Container>
           <SectionHeading title={<span id="profile-ratings">{RATING_COPY.title}</span>} />
-          <ul className="mt-12 grid gap-10 md:grid-cols-2 lg:max-w-[1000px]">
+          <p className="mt-3 font-hand text-[20px] text-cyan">
+            Klik folder untuk membuka &amp; melihat foto, lalu beri rating di bawah
+          </p>
+          <ul className="mt-14 grid gap-x-12 gap-y-16 md:grid-cols-2 lg:max-w-[1040px]">
             {RATING_PROFILES.map((profile, i) => {
               const rating = ratings[profile.id]
+              const meta = PROFILE_DOCS[profile.id]
+              const folderItems: FolderItem[] = [
+                { image: IMAGES[profile.image], title: profile.name, alt: `Potret ${profile.name}` },
+                { title: profile.name, description: meta.description },
+                { title: 'Rating', description: 'Pilih bintang favoritmu di bawah' },
+              ]
               return (
-                <li key={profile.id}>
-                  <Reveal delay={i * 0.08}>
-                    <Card tone="night" tilt={i === 1 ? 1.2 : -1}>
-                      <div className="relative overflow-hidden rounded-[14px] border-2 border-night bg-night-deep">
-                        <img src={IMAGES[profile.image]} alt={`Potret ${profile.name}`} loading="lazy" className="aspect-square w-full object-contain" />
-                      </div>
-                      <h3 className="mt-5 font-display text-[30px] font-extrabold">{profile.name}</h3>
-                      <div className="mt-4 flex items-center gap-1" role="group" aria-label={`Beri rating untuk ${profile.name}`}>
-                        {[1, 2, 3, 4, 5].map((value) => (
-                          <button
-                            key={value}
-                            type="button"
-                            aria-label={RATING_COPY.ratingLabel(profile.name, value)}
-                            aria-pressed={rating === value}
-                            onClick={() => rateProfile(profile.id, value)}
-                            className={cx(
-                              'rounded-md p-1 transition-colors focus-visible:ring-2 focus-visible:ring-yellow focus-visible:outline-none',
-                              rating !== undefined && value <= rating ? 'text-yellow' : 'text-muted hover:text-yellow',
-                            )}
-                          >
-                            <Star className={cx('size-8', rating !== undefined && value <= rating && 'fill-current')} aria-hidden />
-                          </button>
-                        ))}
-                      </div>
-                      <p className="mt-2 min-h-6 text-[14px] text-muted" role="status">
-                        {rating === undefined ? RATING_COPY.prompt : RATING_COPY.feedback(profile.name, rating)}
-                      </p>
-                    </Card>
+                <li key={profile.id} className="flex flex-col items-center text-center">
+                  <Reveal delay={i * 0.08} className="flex w-full flex-col items-center">
+                    <div className="flex min-h-[320px] w-full items-center justify-center">
+                      <Folder
+                        mode="book"
+                        variant="glass"
+                        color="#7aa7ff"
+                        label={profile.name}
+                        items={folderItems}
+                        theme="dark"
+                        size={1.2}
+                      />
+                    </div>
+                    <h3 className="mt-6 font-display text-[30px] font-extrabold text-paper">{profile.name}</h3>
+                    <div className="mt-1">
+                      <PeekRating
+                        value={rating ?? 0}
+                        onChange={(value) => rateProfile(profile.id, value)}
+                        count={5}
+                        shape="star"
+                        labels={['Kurang', 'Cukup', 'Bagus', 'Keren', 'Juara!']}
+                        activeColor="#f7ef6e"
+                        idleColor="#4f7c8b"
+                        tipColor="#021d28"
+                        tipTextColor="#f7ef6e"
+                        size={32}
+                        lift={7}
+                        magnify={1.18}
+                        riseDuration={320}
+                        popScale={1.3}
+                        showTip
+                        allowClear
+                        ariaLabel={`Beri rating untuk ${profile.name}`}
+                      />
+                    </div>
+                    <p className="mt-3 min-h-6 text-[14px] text-muted" role="status">
+                      {!rating ? RATING_COPY.prompt : RATING_COPY.feedback(profile.name, rating)}
+                    </p>
                   </Reveal>
                 </li>
               )
