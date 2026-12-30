@@ -35,11 +35,11 @@ export function Course() {
           <div>
             <SectionHeading as="h1" size="lg" kicker={COURSE.kicker} title={<span id="course-title">{COURSE.title}</span>} body={COURSE.body} />
           </div>
-          <div className="relative">
-            <div className="rotate-2 overflow-hidden rounded-[var(--radius-panel)] border-2 border-cyan shadow-[10px_10px_0_var(--color-violet)]">
-              <img src={IMAGES.coverCourse} alt="" width={1672} height={941} className="aspect-[1672/941] w-full object-contain" />
+          <div className="relative mx-auto w-full max-w-[440px]">
+            <div className="rotate-2 overflow-hidden rounded-[var(--radius-panel)] border-2 border-cyan bg-[#f9f6f0] shadow-[10px_10px_0_var(--color-violet)]">
+              <img src={IMAGES.coverCourse} alt="Ilustrasi teknologi web dan keahlian pengembangan" width={1024} height={1024} className="aspect-square w-full object-cover" />
             </div>
-            <Annotation tone="yellow" className="absolute -bottom-14 left-2 rotate-[-4deg]" arrow="before" bend={-1} arrowClass="-mt-8 -rotate-[25deg]">
+            <Annotation tone="yellow" className="mt-6 rotate-[-2deg] justify-center lg:justify-start" arrow="before" bend={-1} arrowClass="-mt-4 -rotate-[18deg]">
               {HOME.freeNote}
             </Annotation>
           </div>
@@ -90,9 +90,7 @@ export function Course() {
       <section aria-labelledby="profile-ratings" className="pt-28">
         <Container>
           <SectionHeading title={<span id="profile-ratings">{RATING_COPY.title}</span>} />
-          <p className="mt-3 font-hand text-[20px] text-cyan">
-            Klik folder untuk membuka &amp; melihat foto, lalu beri rating di bawah
-          </p>
+          
           <ul className="mt-14 grid gap-x-12 gap-y-16 md:grid-cols-2 lg:max-w-[1040px]">
             {RATING_PROFILES.map((profile, i) => {
               const rating = ratings[profile.id]

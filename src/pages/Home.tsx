@@ -13,7 +13,7 @@ import { LessonRow } from '../components/LessonRow'
 import { Marquee } from '../components/Marquee'
 import { Reveal } from '../components/Reveal'
 import { SectionHeading } from '../components/SectionHeading'
-import { ABOUT, ALL_LESSONS, ARTICLES, HERO, HOME, SITE, SOCIAL_LINKS, STRIP } from '../content'
+import { ABOUT, ALL_LESSONS, ARTICLES, HERO, HOME, HOME_STATS, SITE, SOCIAL_LINKS, STRIP } from '../content'
 import { IMAGES } from '../lib/images'
 import { useStore } from '../lib/store'
 import { useDocumentTitle } from '../lib/useDocumentTitle'
@@ -128,20 +128,20 @@ function CoursePitch() {
   return (
     <section aria-labelledby="course-pitch" className="pt-28 pb-10">
       <Container className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr]">
-        <Reveal className="relative">
-          <div className="-rotate-2 overflow-hidden rounded-[var(--radius-panel)] border-2 border-yellow shadow-[10px_10px_0_var(--color-pink)]">
-            <img src={IMAGES.coverCourse} alt="" width={1672} height={941} loading="lazy" className="aspect-[1672/941] w-full object-contain" />
+        <Reveal className="relative mx-auto w-full max-w-[460px]">
+          <div className="-rotate-2 overflow-hidden rounded-[var(--radius-panel)] border-2 border-yellow bg-[#f9f6f0] shadow-[10px_10px_0_var(--color-pink)]">
+            <img src={IMAGES.coverCourse} alt="Ilustrasi teknologi web dan keahlian pengembangan" width={1024} height={1024} loading="lazy" className="aspect-square w-full object-cover" />
           </div>
-          <ul className="relative mt-5 flex flex-wrap gap-3 sm:absolute sm:-bottom-10 sm:left-8 sm:mt-0">
-            {HOME.stats.map((s, i) => (
-              <li key={s.label} className="rounded-[16px] border-2 border-night bg-cyan px-4 py-2 text-night shadow-[4px_4px_0_var(--color-night-deep)]" style={{ rotate: `${[-3, 2, -1][i]}deg` }}>
-                <span className="block font-display text-[26px] leading-none font-extrabold">{s.value}</span>
+          <ul className="mt-6 flex flex-wrap justify-start gap-3">
+            {HOME_STATS.map((s) => (
+              <li key={s.label} className="-rotate-2 rounded-[16px] border-2 border-night bg-cyan px-4 py-2 text-night shadow-[4px_4px_0_var(--color-night-deep)]">
+                <span className="block font-display text-[26px] leading-none font-extrabold"></span>
                 <span className="font-mono text-[12.5px] font-bold">{s.label}</span>
               </li>
             ))}
           </ul>
         </Reveal>
-        <Reveal delay={0.1} className="pt-12 lg:pt-0">
+        <Reveal delay={0.1} className="pt-4 lg:pt-0">
           <SectionHeading kicker={HOME.courseKicker} title={<span id="course-pitch">{HOME.courseTitle}</span>} body={HOME.courseBody} />
           <ul className="mt-7 flex flex-col gap-1 rounded-[var(--radius-card)] border-2 border-line bg-night-2/70 p-2">
             {free.map((l) => (

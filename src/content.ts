@@ -29,7 +29,7 @@ export const HERO = {
   },
 }
 
-export const STRIP = ['Laravel', 'Mysql', 'php', 'JavaScript','React', 'Tailwind', 'Bootstrap', 'CSS', 'HTML', 'Github', 'Figma',]
+export const STRIP = ['React', 'Laravel', 'Figma', 'MySQL','PHP', 'Tailwind', 'HTML', 'CSS',  'Github', 'Python','javascript', 'Node.js', 'VS Code',]
 
 export const HOME = {
   courseKicker: 'Keahlian teknis',
@@ -37,10 +37,6 @@ export const HOME = {
   courseBody: 'Berikut beberapa teknologi yang saya gunakan untuk membangun antarmuka, aplikasi web, dan layanan backend.',
   courseCta: 'Lihat semua keahlian',
   freeNote: 'Pilih teknologi untuk melihat penjelasannya.',
-  stats: [
-    { value: '17', label: 'teknologi' },
-    { value: '5', label: 'kelompok keahlian' },
-  ],
   articlesKicker: 'Catatan terbaru',
   articlesTitle: 'Artikel terbaru',
   articlesCta: 'Semua artikel',
@@ -168,6 +164,7 @@ export const MODULES: Module[] = [
 
 export const ALL_LESSONS = MODULES.flatMap((m) => m.lessons.map((l) => ({ ...l, moduleId: m.id, moduleTitle: m.title })))
 export const COURSE_MINUTES = ALL_LESSONS.reduce((s, l) => s + l.minutes, 0)
+export const HOME_STATS = [{ value: String(ALL_LESSONS.length), label: 'teknologi' }]
 
 export const COURSE = {
   kicker: 'Teknologi yang saya gunakan',
@@ -196,17 +193,16 @@ export const COURSE = {
 export type Plan = { id: 'solo' | 'studio'; name: string; price: number; note: string; features: string[]; featured?: boolean }
 export const PLANS: Plan[] = [
   { id: 'solo', name: 'Yendra', price: 149, note: 'Bayar sekali, akses selamanya', features: ['Semua 20 pelajaran video', 'Berkas proyek yang bisa diunduh', 'Akses ke galeri peserta', 'Pembaruan selamanya'] },
-  { id: 'studio', name: 'Jefri Nichol', price: 349, note: 'Bayar sekali, termasuk sesi ulasan', featured: true, features: ['Semua yang ada di paket Mandiri', 'Dua sesi ulasan langsung bersama Pip', 'Ulasan proyek akhir dalam bentuk video', 'Lisensi tim hingga 5 orang'] },
+  { id: 'studio', name: 'Yendra', price: 349, note: 'Bayar sekali, termasuk sesi ulasan', featured: true, features: ['Semua yang ada di paket Mandiri', 'Dua sesi ulasan langsung bersama Pip', 'Ulasan proyek akhir dalam bentuk video', 'Lisensi tim hingga 5 orang'] },
 ]
 
 export type RatingProfileId = 'yendra' | 'jefri'
 export const RATING_PROFILES: { id: RatingProfileId; name: string; image: ImageKey }[] = [
   { id: 'yendra', name: 'Yendra', image: 'portrait' },
-  { id: 'jefri', name: 'Jefri Nichol', image: 'jefri' },
+  { id: 'jefri', name: 'Yendra', image: 'jefri' },
 ]
 
 export const RATING_COPY = {
-  title: 'Pilih profil favoritmu',
   ratingLabel: (name: string, value: number) => `Beri ${value} dari 5 bintang untuk ${name}`,
   prompt: 'Pilih bintang sesuai pendapatmu.',
   feedback: (name: string, value: number) => {

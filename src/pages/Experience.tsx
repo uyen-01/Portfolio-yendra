@@ -67,9 +67,15 @@ function ExperienceSection({ id, title, items }: { id: string; title: string; it
         {items.map((item) => (
           <li key={item.title}>
             <Card className="grid gap-6 md:grid-cols-[minmax(0,0.9fr)_1.1fr] md:items-center">
-              <div className="flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[var(--radius-control)] bg-night-deep p-3">
-                <img src={IMAGES[item.image]} alt={item.alt} loading="lazy" className="max-h-full w-full object-contain" />
-              </div>
+              {item.image === 'coverCourse' ? (
+                <div className="mx-auto aspect-square w-full max-w-[360px] overflow-hidden rounded-[var(--radius-control)] border border-line bg-[#f9f6f0]">
+                  <img src={IMAGES[item.image]} alt={item.alt} width={1024} height={1024} loading="lazy" className="size-full object-cover" />
+                </div>
+              ) : (
+                <div className="mx-auto flex aspect-[3/4] w-full max-w-[320px] items-center justify-center overflow-hidden rounded-[var(--radius-control)] bg-night-deep">
+                  <img src={IMAGES[item.image]} alt={item.alt} loading="lazy" className="size-full object-cover object-top" />
+                </div>
+              )}
               <div>
                 <h3 className="font-display text-[25px] leading-snug font-extrabold text-cyan sm:text-[30px]">{item.title}</h3>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted">{item.description}</p>

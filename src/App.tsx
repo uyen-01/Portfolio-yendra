@@ -1,8 +1,9 @@
 import { MotionConfig } from 'motion/react'
-import { useEffect } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { HashRouter, Route, Routes, useLocation } from 'react-router'
 
 import { Footer } from './components/Footer'
+import { IntroLoader } from './components/IntroLoader'
 import { Nav } from './components/Nav'
 import { ToastProvider } from './components/Toast'
 import { StoreProvider } from './lib/store'
@@ -26,11 +27,15 @@ function ScrollToTop() {
 }
 
 export function App() {
+  const [showIntro, setShowIntro] = useState(true)
+  const handleIntroDone = useCallback(() => setShowIntro(false), [])
+
   return (
     <MotionConfig reducedMotion="user">
       <HashRouter>
         <StoreProvider>
           <ToastProvider>
+            {showIntro && <IntroLoader onComplete={handleIntroDone} />}
             <ScrollToTop />
             <a
               href="#main"
