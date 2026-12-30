@@ -42,8 +42,8 @@ const EASE_IN_OUT = [0.45, 0, 0.25, 1] as const
 
 const beatMotion = {
   initial: { opacity: 0, scale: 0.94 },
-  animate: { opacity: 1, scale: 1, transition: { duration: 0.36, ease: EASE_SILKY } },
-  exit: { opacity: 0, scale: 1.04, transition: { duration: 0.26, ease: EASE_IN_OUT } },
+  animate: { opacity: 1, scale: 1, transition: { duration: 0.22, ease: EASE_SILKY } },
+  exit: { opacity: 0, scale: 1.03, transition: { duration: 0.18, ease: EASE_IN_OUT } },
 }
 
 export function IntroLoader({ onComplete }: { onComplete: () => void }) {
@@ -375,59 +375,67 @@ export function IntroLoader({ onComplete }: { onComplete: () => void }) {
                     </motion.div>
                   )}
 
-                  {/* Beat 6: Curved uppercut knocks R & A */}
+                  {/* Beat 6: R & A punch in together with clean horizontal clash impact */}
                   {beat === 'hit-r' && (
                     <motion.div
                       key="beat-r"
                       {...beatMotion}
-                      className="relative flex items-center justify-center gap-[clamp(10px,2.2vw,24px)]"
+                      className="relative flex items-center justify-center gap-[clamp(22px,4.5vw,48px)]"
                       style={{ willChange: 'transform, opacity' }}
                     >
                       <motion.span
-                        className="font-display text-[clamp(112px,22vw,182px)] leading-none font-extrabold"
-                        style={{ color: NIGHT, willChange: 'transform' }}
-                        initial={{ x: -64, rotate: -8, opacity: 0 }}
-                        animate={{ x: [-64, 0, -2, 0], rotate: [-8, 4, -1, 0], opacity: 1 }}
+                        className="font-display text-[clamp(116px,23vw,190px)] leading-none font-extrabold"
+                        style={{ color: NIGHT, transformOrigin: 'center bottom', willChange: 'transform' }}
+                        initial={{ x: -120, rotate: -10, scaleX: 1.18, scaleY: 0.86 }}
+                        animate={{
+                          x: [-120, 8, -4, 0],
+                          rotate: [-10, 5, -2, 0],
+                          scaleX: [1.18, 0.92, 1.04, 1],
+                          scaleY: [0.86, 1.08, 0.96, 1],
+                        }}
                         transition={{ duration: 0.68, ease: EASE_SILKY }}
                       >
                         R
                       </motion.span>
 
+                      {/* Clean center clash spark (no hook/J-like curve) */}
                       <motion.svg
-                        viewBox="0 0 180 260"
-                        className="h-[clamp(170px,32vw,250px)] w-[clamp(115px,22vw,175px)] overflow-visible"
+                        viewBox="0 0 120 160"
+                        className="pointer-events-none absolute left-1/2 top-1/2 h-[clamp(120px,22vw,175px)] w-[clamp(80px,14vw,120px)] -translate-x-1/2 -translate-y-1/2"
                         style={{ willChange: 'transform, opacity' }}
-                        initial={{ scale: 0.9, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        transition={{ duration: 0.52, ease: EASE_SILKY }}
+                        initial={{ opacity: 0, scale: 0.35 }}
+                        animate={{ opacity: [0, 1, 0.9, 0], scale: [0.35, 1.05, 1.22, 1.32] }}
+                        transition={{ delay: 0.16, duration: 0.56, ease: EASE_SILKY }}
+                        aria-hidden="true"
                       >
-                        <motion.path
-                          d="M36 168 C22 232 94 246 112 184 L126 62"
-                          fill="none"
-                          stroke={VIOLET}
-                          strokeWidth="24"
-                          strokeLinecap="round"
-                          initial={{ pathLength: 0 }}
-                          animate={{ pathLength: 1 }}
-                          transition={{ duration: 0.66, ease: EASE_SILKY }}
+                        <g stroke={VIOLET} strokeWidth="6" strokeLinecap="round">
+                          <line x1="60" y1="14" x2="60" y2="48" />
+                          <line x1="60" y1="112" x2="60" y2="146" />
+                          <line x1="22" y1="36" x2="42" y2="62" />
+                          <line x1="98" y1="36" x2="78" y2="62" />
+                          <line x1="22" y1="124" x2="42" y2="98" />
+                          <line x1="98" y1="124" x2="78" y2="98" />
+                        </g>
+                        <polygon
+                          points="60,56 72,80 60,104 48,80"
+                          fill={CYAN}
+                          stroke={NIGHT}
+                          strokeWidth="3.5"
+                          strokeLinejoin="round"
                         />
-                        <motion.g
-                          initial={{ opacity: 0, y: 48, scale: 0.55 }}
-                          animate={{ opacity: 1, y: 0, scale: [0.55, 1.1, 1] }}
-                          transition={{ delay: 0.34, duration: 0.46, ease: EASE_SILKY }}
-                        >
-                          <circle cx="128" cy="48" r="26" fill={NIGHT} />
-                          <circle cx="124" cy="44" r="19" fill={VIOLET} stroke={PAPER} strokeWidth="3.5" />
-                          <path d="M112 46 Q 126 56 140 44" fill="none" stroke={PAPER} strokeWidth="3" strokeLinecap="round" />
-                        </motion.g>
                       </motion.svg>
 
                       <motion.span
-                        className="font-display text-[clamp(112px,22vw,182px)] leading-none font-extrabold"
-                        style={{ color: NIGHT, willChange: 'transform' }}
-                        initial={{ x: 68, rotate: 9, opacity: 0 }}
-                        animate={{ x: [68, -4, 1, 0], rotate: [9, -3, 1, 0], opacity: 1 }}
-                        transition={{ delay: 0.22, duration: 0.68, ease: EASE_SILKY }}
+                        className="font-display text-[clamp(116px,23vw,190px)] leading-none font-extrabold"
+                        style={{ color: NIGHT, transformOrigin: 'center bottom', willChange: 'transform' }}
+                        initial={{ x: 120, rotate: 10, scaleX: 1.18, scaleY: 0.86 }}
+                        animate={{
+                          x: [120, -8, 4, 0],
+                          rotate: [10, -5, 2, 0],
+                          scaleX: [1.18, 0.92, 1.04, 1],
+                          scaleY: [0.86, 1.08, 0.96, 1],
+                        }}
+                        transition={{ duration: 0.68, ease: EASE_SILKY }}
                       >
                         A
                       </motion.span>

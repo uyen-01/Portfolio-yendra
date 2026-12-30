@@ -1,5 +1,5 @@
 import { Briefcase, Code2, Copy, ExternalLink, FolderKanban, Home, Mail, User } from 'lucide-react'
-import { useMemo, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
 import { MENU, NAV, SOCIAL_LINKS, type NavKey } from '../content'
@@ -46,10 +46,35 @@ const DOCK_STYLE = {
   '--dock-menu-shadow': '0 18px 40px -12px rgba(2, 29, 40, 0.85), 0 3px 10px rgba(0, 0, 0, 0.45)',
 } as CSSProperties
 
+function getDockMetrics(width: number) {
+  if (width >= 1536) {
+    return { baseItemSize: 66, magnification: 92, panelHeight: 90, gap: 28, distance: 260 }
+  }
+  if (width >= 1280) {
+    return { baseItemSize: 60, magnification: 84, panelHeight: 82, gap: 22, distance: 230 }
+  }
+  return { baseItemSize: 52, magnification: 72, panelHeight: 72, gap: 14, distance: 190 }
+}
+
+function useDockMetrics() {
+  const [metrics, setMetrics] = useState(() =>
+    getDockMetrics(typeof window === 'undefined' ? 1280 : window.innerWidth),
+  )
+
+  useEffect(() => {
+    const onResize = () => setMetrics(getDockMetrics(window.innerWidth))
+    window.addEventListener('resize', onResize, { passive: true })
+    return () => window.removeEventListener('resize', onResize)
+  }, [])
+
+  return metrics
+}
+
 export function Nav() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const toast = useToast()
+  const dockMetrics = useDockMetrics()
 
   const dockItems = useMemo<DockItemData[]>(() => {
     const copyLink = (label: string, to: string) => {
@@ -107,11 +132,12 @@ export function Nav() {
 
   return (
     <header className="relative z-40">
-      {/* Desktop logo + floating top Dock */}
-      <div className="mx-auto hidden max-w-[1440px] items-center justify-between px-4 pt-6 sm:px-8 lg:flex lg:px-12 xl:px-[120px] xl:pt-9">
+      {/* Desktop logo + spacer matching responsive floating Dock height */}
+      <div className="mx-auto hidden h-[96px] max-w-[1440px] items-center justify-between px-4 pt-5 sm:px-8 lg:flex lg:px-12 xl:h-[110px] xl:px-[120px] xl:pt-6 2xl:h-[118px]">
         <Logo />
       </div>
 
+      {/* Desktop: original React Bits <Dock /> scaled responsively for laptops & wide screens */}
       <nav aria-label={MENU.label} className="hidden lg:block">
         <Dock
           items={dockItems}
@@ -119,11 +145,11 @@ export function Nav() {
           theme="dark"
           fixed
           ariaLabel={MENU.label}
-          baseItemSize={46}
-          magnification={64}
-          distance={160}
-          panelHeight={64}
-          gap={8}
+          baseItemSize={dockMetrics.baseItemSize}
+          magnification={dockMetrics.magnification}
+          distance={dockMetrics.distance}
+          panelHeight={dockMetrics.panelHeight}
+          gap={dockMetrics.gap}
           roundness={0.5}
           accentColor="#7c3aed"
           style={DOCK_STYLE}
