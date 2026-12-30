@@ -11,7 +11,7 @@ export function Footer() {
   return (
     <footer className="relative mt-24 overflow-hidden">
       <Wave className="h-[54px]" color="var(--color-night-2)" />
-      <div className="bg-night-2 pt-10 pb-24 lg:pb-10">
+      <div className="bg-night-2 pt-10 pb-10">
         <Container>
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
             <div>

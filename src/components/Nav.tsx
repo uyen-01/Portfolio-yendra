@@ -2,9 +2,10 @@ import { Briefcase, Code2, Copy, ExternalLink, FolderKanban, Home, Mail, User } 
 import { useMemo, type CSSProperties, type ReactNode } from 'react'
 import { useLocation, useNavigate } from 'react-router'
 
-import { MENU, NAV, type NavKey } from '../content'
+import { MENU, NAV, SOCIAL_LINKS, type NavKey } from '../content'
 import { Dock, type DockItemData } from './Dock'
 import { Logo } from './Logo'
+import { StaggeredMenu, type StaggeredMenuItem, type StaggeredMenuSocialItem } from './StaggeredMenu'
 import { useToast } from './Toast'
 
 const isActive = (to: string, pathname: string, key: NavKey | 'home') => {
@@ -50,7 +51,7 @@ export function Nav() {
   const navigate = useNavigate()
   const toast = useToast()
 
-  const items = useMemo<DockItemData[]>(() => {
+  const dockItems = useMemo<DockItemData[]>(() => {
     const copyLink = (label: string, to: string) => {
       const url = `${window.location.origin}${window.location.pathname}#${to}`
       navigator.clipboard
@@ -86,16 +87,34 @@ export function Nav() {
     ]
   }, [navigate, pathname, toast])
 
+  const mobileItems = useMemo<StaggeredMenuItem[]>(
+    () => [
+      { label: 'Beranda', ariaLabel: 'Buka beranda', link: '/', active: isActive('/', pathname, 'home') },
+      ...NAV.map((item) => ({
+        label: item.label,
+        ariaLabel: `Buka ${item.label}`,
+        link: item.to,
+        active: isActive(item.to, pathname, item.key),
+      })),
+    ],
+    [pathname],
+  )
+
+  const socialItems = useMemo<StaggeredMenuSocialItem[]>(
+    () => SOCIAL_LINKS.map((s) => ({ label: s.name, link: s.url })),
+    [],
+  )
+
   return (
     <header className="relative z-40">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-center px-4 pt-6 sm:px-8 lg:justify-between lg:px-12 xl:px-[120px] xl:pt-9">
+      {/* Desktop logo + floating top Dock */}
+      <div className="mx-auto hidden max-w-[1440px] items-center justify-between px-4 pt-6 sm:px-8 lg:flex lg:px-12 xl:px-[120px] xl:pt-9">
         <Logo />
       </div>
 
-      {/* Desktop: floating top Dock */}
       <nav aria-label={MENU.label} className="hidden lg:block">
         <Dock
-          items={items}
+          items={dockItems}
           position="top"
           theme="dark"
           fixed
@@ -111,22 +130,28 @@ export function Nav() {
         />
       </nav>
 
-      {/* Mobile: floating bottom Dock */}
+      {/* Mobile: clean spacer matching fixed StaggeredMenu header + full-screen StaggeredMenu */}
+      <div className="h-[72px] lg:hidden" aria-hidden="true" />
       <nav aria-label={MENU.label} className="lg:hidden">
-        <Dock
-          items={items}
-          position="bottom"
-          theme="dark"
-          fixed
-          ariaLabel={MENU.label}
-          baseItemSize={44}
-          magnification={56}
-          distance={140}
-          panelHeight={60}
-          gap={6}
-          roundness={0.5}
-          accentColor="#7c3aed"
-          style={DOCK_STYLE}
+        <StaggeredMenu
+          position="right"
+          isFixed
+          items={mobileItems}
+          socialItems={socialItems}
+          displaySocials
+          displayItemNumbering
+          logo={<Logo />}
+          menuButtonColor="#f7ef6e"
+          openMenuButtonColor="#f7ef6e"
+          changeMenuColorOnOpen
+          colors={['#7c3aed', '#22ecea']}
+          accentColor="#22ecea"
+          panelBackground="#032a39"
+          panelTextColor="#f4fbfb"
+          menuLabel="Menu"
+          closeLabel="Tutup"
+          socialsTitle="Media sosial"
+          closeOnClickAway
         />
       </nav>
     </header>
