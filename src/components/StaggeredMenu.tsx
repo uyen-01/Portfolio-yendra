@@ -422,6 +422,14 @@ export function StaggeredMenu({
         data-open={open || undefined}
       >
         <div
+          onClick={closeMenu}
+          aria-hidden="true"
+          className={`fixed inset-0 z-[4] bg-night-deep/45 backdrop-blur-[2px] transition-opacity duration-300 ${
+            open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
+          }`}
+        />
+
+        <div
           ref={preLayersRef}
           className="sm-prelayers pointer-events-none absolute top-0 right-0 bottom-0 z-[5]"
           aria-hidden="true"
@@ -436,72 +444,74 @@ export function StaggeredMenu({
         </div>
 
         <header
-          className="staggered-menu-header pointer-events-none absolute top-0 left-0 z-20 flex w-full items-center justify-between bg-transparent px-4 py-4 sm:px-8 sm:py-5"
+          className="staggered-menu-header pointer-events-none absolute top-0 left-0 z-20 w-full bg-transparent px-4 py-4 sm:px-8 sm:py-5 lg:px-12 xl:px-[120px] xl:py-6"
           aria-label="Navigasi utama"
         >
-          <div className="sm-logo pointer-events-auto flex items-center select-none" aria-label="Logo" onClick={closeMenu}>
-            {logo ?? (
-              logoUrl ? (
-                <img
-                  src={logoUrl}
-                  alt="Logo"
-                  className="sm-logo-img block h-8 w-auto object-contain"
-                  draggable={false}
-                />
-              ) : null
-            )}
-          </div>
+          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between">
+            <div className="sm-logo pointer-events-auto flex items-center select-none" aria-label="Logo" onClick={closeMenu}>
+              {logo ?? (
+                logoUrl ? (
+                  <img
+                    src={logoUrl}
+                    alt="Logo"
+                    className="sm-logo-img block h-8 w-auto object-contain"
+                    draggable={false}
+                  />
+                ) : null
+              )}
+            </div>
 
-          <button
-            ref={toggleBtnRef}
-            className="sm-toggle pointer-events-auto relative inline-flex cursor-pointer items-center gap-2 rounded-full border border-cyan/35 bg-night/80 px-4 py-2.5 font-mono text-[13px] leading-none font-bold backdrop-blur-md"
-            aria-label={open ? 'Tutup menu' : 'Buka menu'}
-            aria-expanded={open}
-            aria-controls="staggered-menu-panel"
-            onClick={toggleMenu}
-            type="button"
-          >
-            <span
-              ref={textWrapRef}
-              className="sm-toggle-textWrap relative inline-block h-[1em] overflow-hidden whitespace-nowrap"
-              aria-hidden="true"
+            <button
+              ref={toggleBtnRef}
+              className="sm-toggle pointer-events-auto relative inline-flex cursor-pointer items-center gap-2 rounded-full border border-cyan/35 bg-night/80 px-4 py-2.5 font-mono text-[13px] leading-none font-bold backdrop-blur-md transition-colors hover:border-cyan/70 hover:bg-night-2/90 lg:gap-2.5 lg:px-5 lg:py-3 lg:text-[14px]"
+              aria-label={open ? 'Tutup menu' : 'Buka menu'}
+              aria-expanded={open}
+              aria-controls="staggered-menu-panel"
+              onClick={toggleMenu}
+              type="button"
             >
-              <span ref={textInnerRef} className="sm-toggle-textInner flex flex-col leading-none">
-                {textLines.map((l, i) => (
-                  <span className="sm-toggle-line block h-[1em] leading-none" key={i}>
-                    {l}
-                  </span>
-                ))}
+              <span
+                ref={textWrapRef}
+                className="sm-toggle-textWrap relative inline-block h-[1em] overflow-hidden whitespace-nowrap"
+                aria-hidden="true"
+              >
+                <span ref={textInnerRef} className="sm-toggle-textInner flex flex-col leading-none">
+                  {textLines.map((l, i) => (
+                    <span className="sm-toggle-line block h-[1em] leading-none" key={i}>
+                      {l}
+                    </span>
+                  ))}
+                </span>
               </span>
-            </span>
 
-            <span
-              ref={iconRef}
-              className="sm-icon relative inline-flex size-[14px] shrink-0 items-center justify-center [will-change:transform]"
-              aria-hidden="true"
-            >
               <span
-                ref={plusHRef}
-                className="sm-icon-line absolute top-1/2 left-1/2 h-[2px] w-full -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-current [will-change:transform]"
-              />
-              <span
-                ref={plusVRef}
-                className="sm-icon-line absolute top-1/2 left-1/2 h-[2px] w-full -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-current [will-change:transform]"
-              />
-            </span>
-          </button>
+                ref={iconRef}
+                className="sm-icon relative inline-flex size-[14px] shrink-0 items-center justify-center [will-change:transform] lg:size-[16px]"
+                aria-hidden="true"
+              >
+                <span
+                  ref={plusHRef}
+                  className="sm-icon-line absolute top-1/2 left-1/2 h-[2px] w-full -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-current [will-change:transform]"
+                />
+                <span
+                  ref={plusVRef}
+                  className="sm-icon-line absolute top-1/2 left-1/2 h-[2px] w-full -translate-x-1/2 -translate-y-1/2 rounded-[2px] bg-current [will-change:transform]"
+                />
+              </span>
+            </button>
+          </div>
         </header>
 
         <aside
           id="staggered-menu-panel"
           ref={panelRef}
-          className="staggered-menu-panel pointer-events-auto absolute top-0 right-0 z-10 flex h-full flex-col overflow-y-auto px-6 pt-24 pb-8 backdrop-blur-xl sm:px-10 sm:pt-28"
+          className="staggered-menu-panel pointer-events-auto absolute top-0 right-0 z-10 flex h-full flex-col overflow-y-auto px-6 pt-24 pb-8 backdrop-blur-xl sm:px-10 sm:pt-28 lg:px-14 lg:pt-32 lg:pb-12"
           style={{ WebkitBackdropFilter: 'blur(18px)' }}
           aria-hidden={!open}
         >
-          <div className="sm-panel-inner flex flex-1 flex-col gap-6">
+          <div className="sm-panel-inner flex flex-1 flex-col gap-6 lg:gap-8">
             <ul
-              className="sm-panel-list m-0 flex list-none flex-col gap-3 p-0"
+              className="sm-panel-list m-0 flex list-none flex-col gap-3 p-0 lg:gap-4"
               role="list"
               data-numbering={displayItemNumbering || undefined}
             >
@@ -528,18 +538,18 @@ export function StaggeredMenu({
             </ul>
 
             {displaySocials && socialItems.length > 0 && (
-              <div className="sm-socials mt-auto flex flex-col gap-3 border-t border-line/70 pt-6" aria-label={socialsTitle}>
-                <h3 className="sm-socials-title m-0 font-mono text-[13px] font-bold tracking-wide uppercase">
+              <div className="sm-socials mt-auto flex flex-col gap-3 border-t border-line/70 pt-6 lg:pt-8" aria-label={socialsTitle}>
+                <h3 className="sm-socials-title m-0 font-mono text-[13px] font-bold tracking-wide uppercase lg:text-[14px]">
                   {socialsTitle}
                 </h3>
-                <ul className="sm-socials-list m-0 flex list-none flex-row flex-wrap items-center gap-x-5 gap-y-2.5 p-0" role="list">
+                <ul className="sm-socials-list m-0 flex list-none flex-row flex-wrap items-center gap-x-5 gap-y-2.5 p-0 lg:gap-x-6 lg:gap-y-3" role="list">
                   {socialItems.map((s, i) => (
                     <li key={s.label + i} className="sm-socials-item">
                       <a
                         href={s.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="sm-socials-link relative inline-block py-0.5 font-hand text-[22px] no-underline"
+                        className="sm-socials-link relative inline-block py-0.5 font-hand text-[22px] no-underline lg:text-[26px]"
                       >
                         {s.label}
                       </a>
@@ -557,28 +567,35 @@ export function StaggeredMenu({
   position: absolute;
   top: 0;
   right: 0;
-  width: min(100%, 440px);
+  width: clamp(340px, 42vw, 540px);
   height: 100%;
   background: var(--sm-panel-bg, #032a39);
   border-left: 1px solid color-mix(in srgb, var(--sm-accent, #22ecea) 28%, transparent);
+  box-shadow: -20px 0 60px -20px rgba(2, 29, 40, 0.85);
 }
 .sm-scope [data-position='left'] .staggered-menu-panel {
   right: auto;
   left: 0;
   border-left: none;
   border-right: 1px solid color-mix(in srgb, var(--sm-accent, #22ecea) 28%, transparent);
+  box-shadow: 20px 0 60px -20px rgba(2, 29, 40, 0.85);
 }
 .sm-scope .sm-prelayers {
-  width: min(100%, 440px);
+  width: clamp(340px, 42vw, 540px);
 }
 .sm-scope [data-position='left'] .sm-prelayers {
   right: auto;
   left: 0;
 }
 .sm-scope .sm-panel-item {
-  font-size: clamp(2rem, 10.5vw, 3.15rem);
+  font-size: clamp(2rem, 8.5vw, 3.15rem);
   color: var(--sm-panel-ink, #f4fbfb);
   transition: color 0.2s ease, transform 0.2s ease;
+}
+@media (min-width: 1024px) {
+  .sm-scope .sm-panel-item {
+    font-size: clamp(2.35rem, 3.4vw, 3.3rem);
+  }
 }
 .sm-scope .sm-panel-item[aria-current='page'] {
   color: #f7ef6e;
@@ -586,6 +603,7 @@ export function StaggeredMenu({
 .sm-scope .sm-panel-item:hover,
 .sm-scope .sm-panel-item:focus-visible {
   color: #f7ef6e;
+  transform: translateX(6px);
 }
 .sm-scope .sm-panel-list[data-numbering] {
   counter-reset: smItem;
@@ -594,7 +612,7 @@ export function StaggeredMenu({
   counter-increment: smItem;
   content: counter(smItem, decimal-leading-zero);
   position: absolute;
-  top: 0.22em;
+  top: 0.24em;
   right: 0;
   font-family: var(--font-mono);
   font-size: 14px;
@@ -608,18 +626,29 @@ export function StaggeredMenu({
 .sm-scope .sm-socials-title {
   color: var(--sm-accent, #22ecea);
 }
+.sm-scope .sm-socials-list .sm-socials-link {
+  opacity: 1;
+  transition: color 0.2s ease, opacity 0.25s ease;
+}
+.sm-scope .sm-socials-list:hover .sm-socials-link:not(:hover) {
+  opacity: 0.4;
+}
+.sm-scope .sm-socials-list:focus-within .sm-socials-link:not(:focus-visible) {
+  opacity: 0.4;
+}
 .sm-scope .sm-socials-link {
   color: var(--sm-panel-ink, #f4fbfb);
-  transition: color 0.2s ease, opacity 0.25s ease;
 }
 .sm-scope .sm-socials-link:hover,
 .sm-scope .sm-socials-link:focus-visible {
   color: #f7ef6e;
+  opacity: 1;
 }
 @media (max-width: 640px) {
   .sm-scope .staggered-menu-panel,
   .sm-scope .sm-prelayers {
     width: 100%;
+    box-shadow: none;
   }
 }
       `}</style>
